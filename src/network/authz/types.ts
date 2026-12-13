@@ -1,9 +1,8 @@
 /**
  * ネットワーク認可 config の静的解析が扱う語彙。
  *
- * 設計: docs/superpowers/specs/2026-08-06-network-authorization-config-model-design.md
- * 「Match の語彙」「選択規則」に対応する。ここは型だけを置き、判定は
- * pattern.ts / relation.ts / specificity.ts / witness.ts に置く。
+ * ここは型だけを置き、判定は pattern.ts / relation.ts / specificity.ts /
+ * witness.ts に置く。
  */
 
 export type Result<T> =

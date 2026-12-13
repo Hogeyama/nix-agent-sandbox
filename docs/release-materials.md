@@ -6,7 +6,7 @@ contains `nas` and `licenses/`. The source archive contains `components.json`,
 `licenses/`, `sources/`, and `recipes/`. The component inventory connects each
 component's version and origin to its license requirements, selected method,
 and material paths. The reasons for those choices are in the
-[bundled-license design](superpowers/specs/2026-09-23-bundled-nas-license-compliance-design.md).
+[bundled-license design](https://github.com/Hogeyama/nix-agent-sandbox/blob/6d557a528666972ad89a0a544b2808ba48abdff6/docs/superpowers/specs/2026-09-23-bundled-nas-license-compliance-design.md).
 
 ## Find the corresponding sources
 

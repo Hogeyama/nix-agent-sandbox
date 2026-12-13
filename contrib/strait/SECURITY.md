@@ -33,7 +33,7 @@ strait のコードをレビュー・変更する人のための文書です。�
 | `selfcheck.ts` | 起動時に、srt のパッチの有効性を検証する |
 | `winch.ts` | 端末のサイズの変更（SIGWINCH）を、サンドボックス内のセッションに転送する |
 
-このほかに信頼の対象となるのは、`strait` の launcher、サブコマンドを振り分ける `src/cli.ts`、srt、srt へのパッチ、graphql-js、Bun です。srt と graphql-js のバージョンは `package.json` で固定しています。Nix でビルドする strait（Nix package と配布物）は、srt の `apply-seccomp` を同梱のビルド済みバイナリではなく、上流の同じタグのソースから作り直したものに置き換えます（[ライセンス設計の SRT-3](../../docs/superpowers/specs/2026-10-04-strait-release-license-design.md#srt-3-apply-seccomp-をソースから作り直す)）。配布物は Bun と glibc も同梱し、launcher は同梱の Bun（`libexec/bun`）を使います。
+このほかに信頼の対象となるのは、`strait` の launcher、サブコマンドを振り分ける `src/cli.ts`、srt、srt へのパッチ、graphql-js、Bun です。srt と graphql-js のバージョンは `package.json` で固定しています。Nix でビルドする strait（Nix package と配布物）は、srt の `apply-seccomp` を同梱のビルド済みバイナリではなく、上流の同じタグのソースから作り直したものに置き換えます（[ライセンス設計の SRT-3](https://github.com/Hogeyama/nix-agent-sandbox/blob/6d557a528666972ad89a0a544b2808ba48abdff6/docs/superpowers/specs/2026-10-04-strait-release-license-design.md#srt-3-apply-seccomp-をソースから作り直す)）。配布物は Bun と glibc も同梱し、launcher は同梱の Bun（`libexec/bun`）を使います。
 
 `src/ui/`（ブラウザで動作する `web-ui/` を含めて約 1,400 行）は判定に関与しません。
 
@@ -110,7 +110,7 @@ strait は、次の条件をすべて満たす文書だけを許可します。
 
 `repository` の外で許可するのは、gh がフィールドの有無を調べるためのスキーマの問い合わせ（`__type { fields { name } enumValues { name } }`）と、`viewer { login }` だけです。どちらもリポジトリの内容を返しません。`gh pr status` と `gh search` は、リポジトリに限定されない `search` を使うので、保留されます。許可リストの末端と、収録した query の末端が完全に一致することをテストで検証しています。経路を追加する場合は、その query を testdata に追加してください。
 
-条件を満たさない文書は保留され、理由にはすべての違反が列挙されます。この規則は nas の[フィールド経路ポリシー](../../docs/superpowers/specs/2026-09-20-graphql-field-path-policy-design.md)を簡略化したものです。nas と異なり、owner と name の両方を要求します。
+条件を満たさない文書は保留され、理由にはすべての違反が列挙されます。この規則は nas の[フィールド経路ポリシー](https://github.com/Hogeyama/nix-agent-sandbox/blob/6d557a528666972ad89a0a544b2808ba48abdff6/docs/superpowers/specs/2026-09-20-graphql-field-path-policy-design.md)を簡略化したものです。nas と異なり、owner と name の両方を要求します。
 
 ## 承認経路の保護
 

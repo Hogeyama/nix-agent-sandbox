@@ -4,8 +4,7 @@
 // selects lies on a path in GITHUB_FIELDS. Almost all of them are rooted at
 // `repository(owner, name)`, which must name a repository in trustedGitHubRepos. Anything else, including a document this
 // module cannot analyse, is left for review. The rules are a trimmed copy of
-// nas's (src/network/authz/graphql.ts and
-// docs/superpowers/specs/2026-09-20-graphql-field-path-policy-design.md):
+// nas's (src/network/authz/graphql.ts):
 //
 // - Paths are real field names: aliases are dropped, named and inline
 //   fragments are expanded where they are used, and type conditions are not

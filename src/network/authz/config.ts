@@ -1,10 +1,6 @@
 /**
  * スコープ体系のネットワーク認可 config を表す TS 型。
  *
- * 設計: docs/superpowers/specs/2026-08-06-network-authorization-config-model-design.md
- * 「秘密の名前付きレジストリ」「スコープ」「ルール」「受理条件 (Expect)」
- * 「秘密の適用範囲」「注入 (Inject)」「予算」「監査」に対応する。
- *
  * Pkl から評価した値をそのまま受ける形にしてある。Mapping はキーの挿入順が
  * 意味を持つ (特異度で決着しない候補のタイブレーク) ので `Record` で表し、
  * 走査には `Object.entries` の順序を使う。ルールのキーは

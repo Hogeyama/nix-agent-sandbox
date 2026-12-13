@@ -1,9 +1,6 @@
 /**
  * 経路条件の文法と、経路に対する facts の参照評価。
  *
- * 設計: docs/superpowers/specs/2026-09-20-graphql-field-path-policy-design.md
- * 「経路の意味」「経路に紐づく引数条件」に対応する。
- *
  * このモジュールは GraphQL のパーサを import しない。型と通常の collection 操作
  * だけで書いてあるので、production の経路 (resolve / broker / stages) からも
  * 検査器からも同じ規則で使える。document から facts を作るのは `graphql.ts`
