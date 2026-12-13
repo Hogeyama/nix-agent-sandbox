@@ -6,13 +6,13 @@ description: Codex が管理する実装タスクを Claude Code の claude -p �
 # Codex Claude Worker
 
 Codex が controller、`claude -p` が implementation worker を担当する。
-`patched-superpowers` など、外側のワークフローの**実装担当の起動方法**を置き換える。
+外側のワークフローの**実装担当の起動方法**を置き換える。
 設計、人間レビュー、独立したコードレビュー、最終検証の手順は外側に残す。
 
 使用例:
 
 ```text
-/patched-superpowers ○○を実装してください。
+○○を実装してください。
 implementation worker には /codex-claude-worker を使ってください。
 ```
 
